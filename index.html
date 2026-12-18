@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meu Convite 3D | Convite de aniversário animado com seu filho</title>
+<meta name="description" content="Convite de aniversário em vídeo 3D: seu filho vira o personagem principal. Peça pelo WhatsApp e pague metade só para começar.">
+<style>
+  :root { --ceu:#1565d8; --ceu-escuro:#0c2f7a; --vermelho:#e23b3b; --ouro:#ffc93c; --papel:#fff8e8; --tinta:#14224a; --apagado:#5b6890; }
+  * { box-sizing:border-box; margin:0; }
+  body { font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif; background:var(--papel); color:var(--tinta); line-height:1.5; }
+  header { text-align:center; padding:34px 20px 30px; color:#fff; background:linear-gradient(180deg,var(--ceu-escuro),var(--ceu)); }
+  .marca { letter-spacing:.14em; text-transform:uppercase; font-size:.8rem; font-weight:bold; color:var(--ouro); }
+  h1 { font-size:clamp(1.8rem,7.5vw,2.6rem); line-height:1.12; max-width:14em; margin:10px auto 12px; }
+  h1 span { color:var(--ouro); }
+  header p { max-width:28em; margin:0 auto; font-size:1.05rem; color:#dbe7ff; }
+  .preco { display:inline-block; margin-top:20px; background:var(--ouro); color:#2a1c00; font-weight:bold; font-size:1.3rem; padding:9px 24px; border-radius:999px; }
+  .preco small { display:block; font-size:.78rem; font-weight:normal; }
+  main { max-width:520px; margin:0 auto; padding:0 18px 40px; }
+  h2 { font-size:1.3rem; margin:32px 0 12px; text-align:center; color:var(--ceu-escuro); }
+  ol { padding-left:1.3em; } li { margin-bottom:8px; }
+  video { display:block; width:min(100%,300px); margin:0 auto; border-radius:18px; border:4px solid var(--ouro); background:#000; }
+  .cartao { background:#fff; border:2px solid #f0dfb4; border-radius:16px; padding:20px; }
+  .cartao.centro { text-align:center; }
+  label { display:block; font-weight:bold; font-size:.95rem; margin:14px 0 5px; }
+  label:first-child { margin-top:0; }
+  input, select { width:100%; font:inherit; padding:12px; border:2px solid #cfd8ef; border-radius:10px; background:#fff; color:var(--tinta); }
+  .dupla { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  #qr { background:#fff; display:inline-block; padding:8px; border-radius:12px; line-height:0; border:1px solid #eee; }
+  #qr svg { width:210px; height:210px; max-width:100%; }
+  #copia { width:100%; font-family:monospace; font-size:.75rem; padding:10px; border:1px dashed var(--apagado); border-radius:8px; background:var(--papel); color:var(--tinta); resize:none; margin:12px 0; }
+  .botao { display:block; width:100%; border:0; cursor:pointer; text-decoration:none; text-align:center; font:inherit; font-weight:bold; font-size:1.05rem; padding:15px; border-radius:12px; margin-top:16px; }
+  .botao.pix { background:var(--ouro); color:#2a1c00; margin-top:0; }
+  .botao.zap { background:#25d366; color:#04210f; }
+  .botao:focus-visible, input:focus-visible, select:focus-visible, #copia:focus-visible { outline:3px solid var(--vermelho); outline-offset:2px; }
+  .aviso { font-size:.85rem; color:var(--apagado); margin-top:10px; }
+  #erro { color:var(--vermelho); font-weight:bold; font-size:.9rem; margin-top:10px; min-height:1.2em; }
+  footer { text-align:center; font-size:.8rem; color:var(--apagado); padding:0 18px 30px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="marca" id="marca"></div>
+  <h1>Seu filho vira o <span>personagem</span> do convite</h1>
+  <p>Convite de aniversário em vídeo 3D, com o rosto da criança, o tema da festa e todos os dados. Pronto para mandar no WhatsApp.</p>
+  <div class="preco"><span id="preco"></span><small id="precoDetalhe"></small></div>
+</header>
+
+<main>
+  <h2>Veja um exemplo</h2>
+  <video controls playsinline preload="none" poster="capa.jpg" src="amostra.mp4"></video>
+
+  <h2>Como funciona</h2>
+  <ol>
+    <li>Preencha os dados da festa aqui embaixo.</li>
+    <li>Pague a primeira metade no Pix.</li>
+    <li>Envie o pedido pelo WhatsApp com a foto da criança e o comprovante.</li>
+    <li>Você recebe uma prévia. Gostou? Paga a outra metade e recebe o vídeo completo.</li>
+  </ol>
+
+  <h2>1. Dados do convite</h2>
+  <form class="cartao" id="pedido" novalidate>
+    <label for="tema">Tema</label>
+    <select id="tema" required>
+      <option value="">Escolha o tema</option>
+      <option>Filhotes de resgate</option>
+      <option>Safari</option>
+      <option>Dinossauros</option>
+      <option>Fundo do mar</option>
+      <option>Fazendinha</option>
+      <option>Circo</option>
+      <option>Astronauta</option>
+      <option>Castelo encantado</option>
+      <option value="outro">Outro tema (escrever)</option>
+    </select>
+    <div id="caixaOutro" hidden>
+      <label for="temaOutro">Qual tema você quer?</label>
+      <input id="temaOutro" autocomplete="off" placeholder="Ex.: futebol, unicórnio, piratas">
+      <p class="aviso">Fazemos temas livres com personagens criados por nós. Não usamos personagens de desenhos e filmes.</p>
+    </div>
+    <div class="dupla">
+      <div><label for="nome">Nome no convite</label><input id="nome" required autocomplete="off" placeholder="Como vai aparecer"></div>
+      <div><label for="idade">Idade que faz</label><input id="idade" type="number" min="1" max="15" inputmode="numeric" required></div>
+    </div>
+    <div class="dupla">
+      <div><label for="sexo">Aniversariante</label>
+        <select id="sexo" required><option value="">Escolha</option><option>Menino</option><option>Menina</option></select></div>
+      <div><label for="roupa">Cor da roupa</label><input id="roupa" autocomplete="off" placeholder="Opcional"></div>
+    </div>
+    <div class="dupla">
+      <div><label for="data">Data da festa</label><input id="data" type="date" required></div>
+      <div><label for="hora">Horário</label><input id="hora" type="time" required></div>
+    </div>
+    <label for="local">Nome do local</label>
+    <input id="local" required autocomplete="off" placeholder="Salão, buffet, casa da vovó...">
+    <label for="endereco">Endereço (opcional)</label>
+    <input id="endereco" autocomplete="off" placeholder="Rua, número, bairro">
+    <label for="frase">Frase do final</label>
+    <input id="frase" autocomplete="off" value="Contamos com você!">
+    <label for="obs">Algum pedido especial? (opcional)</label>
+    <input id="obs" autocomplete="off" placeholder="Ex.: incluir o irmão, bicho preferido">
+    <label for="cliente">Seu nome</label>
+    <input id="cliente" required autocomplete="name">
+    <p class="aviso">A foto da criança você envia na conversa do WhatsApp: de frente, bem iluminada, sem óculos escuros.</p>
+  </form>
+
+  <h2>2. Pague a primeira metade</h2>
+  <div class="cartao centro">
+    <div id="qr"></div>
+    <textarea id="copia" rows="4" readonly aria-label="Código Pix copia e cola"></textarea>
+    <button class="botao pix" id="copiar" type="button">Copiar código Pix</button>
+    <p class="aviso" id="avisoPix"></p>
+  </div>
+
+  <h2>3. Envie o pedido</h2>
+  <div class="cartao centro">
+    <button class="botao zap" id="zap" type="button" style="margin-top:0">Enviar pedido pelo WhatsApp</button>
+    <p id="erro" role="alert"></p>
+    <p class="aviso">Na conversa, envie também a foto da criança e o comprovante do Pix. Prazo: até 24 horas depois da foto.</p>
+  </div>
+</main>
+
+<footer id="rodape"></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script>
+// ===== Dados do negócio: mudar só aqui =====
+const CONFIG = {
+  marca: "Meu Convite 3D",
+  preco: 29.90,          // preço total; a página cobra metade no Pix
+  pixChave: "07136442141",
+  pixNome: "MEU CONVITE 3D",   // até 25 letras, sem acento
+  pixCidade: "BRASILIA",       // até 15 letras, sem acento
+  whatsapp: "5561996844793"
+};
+// ===========================================
+
+function campo(id, valor) { return id + String(valor.length).padStart(2, "0") + valor; }
+
+function crc16(texto) {
+  let c = 0xFFFF;
+  for (const ch of texto) {
+    c ^= ch.charCodeAt(0) << 8;
+    for (let i = 0; i < 8; i++) c = c & 0x8000 ? ((c << 1) ^ 0x1021) & 0xFFFF : (c << 1) & 0xFFFF;
+  }
+  return c.toString(16).toUpperCase().padStart(4, "0");
+}
+
+function codigoPix(cfg, valor) {
+  const corpo = campo("00", "01")
+    + campo("26", campo("00", "br.gov.bcb.pix") + campo("01", cfg.pixChave))
+    + campo("52", "0000") + campo("53", "986") + campo("54", valor.toFixed(2))
+    + campo("58", "BR") + campo("59", cfg.pixNome) + campo("60", cfg.pixCidade)
+    + campo("62", campo("05", "***")) + "6304";
+  return corpo + crc16(corpo);
+}
+
+const $ = (id) => document.getElementById(id);
+const reais = (v) => "R$ " + v.toFixed(2).replace(".", ",");
+const metade = Math.round(CONFIG.preco * 50) / 100;
+const resto = Math.round((CONFIG.preco - metade) * 100) / 100;
+const pix = codigoPix(CONFIG, metade);
+
+$("marca").textContent = CONFIG.marca;
+$("preco").textContent = reais(CONFIG.preco);
+$("precoDetalhe").textContent = reais(metade) + " para começar, o resto ao aprovar";
+$("avisoPix").textContent = "Este Pix é de " + reais(metade) + ". Os outros " + reais(resto) + " você paga só depois de ver a prévia.";
+$("rodape").textContent = CONFIG.marca + " · convites animados por encomenda";
+$("copia").value = pix;
+
+if (window.qrcode) {
+  const qr = qrcode(0, "M");
+  qr.addData(pix);
+  qr.make();
+  $("qr").innerHTML = qr.createSvgTag({ cellSize: 4, margin: 2, scalable: true });
+}
+
+$("copiar").addEventListener("click", async (e) => {
+  try { await navigator.clipboard.writeText(pix); }
+  catch { $("copia").select(); document.execCommand("copy"); }
+  e.target.textContent = "Código copiado!";
+  setTimeout(() => e.target.textContent = "Copiar código Pix", 2500);
+});
+
+$("tema").addEventListener("change", () => { $("caixaOutro").hidden = $("tema").value !== "outro"; });
+
+$("zap").addEventListener("click", () => {
+  const v = (id) => $(id).value.trim();
+  const outro = v("tema") === "outro";
+  const tema = outro ? v("temaOutro") : v("tema");
+  const falta = ["tema", ...(outro ? ["temaOutro"] : []), "nome", "idade", "sexo", "data", "hora", "local", "cliente"].find((id) => !v(id));
+  if (falta) {
+    $("erro").textContent = "Preencha todos os dados do convite antes de enviar.";
+    $(falta).focus();
+    return;
+  }
+  $("erro").textContent = "";
+  const [ano, mes, dia] = v("data").split("-");
+  const texto = "Olá! Quero um " + CONFIG.marca + ". 🎉\n\n"
+    + "Tema: " + tema + "\n"
+    + "Nome no convite: " + v("nome") + "\n"
+    + "Idade que faz: " + v("idade") + "\n"
+    + "Aniversariante: " + v("sexo") + "\n"
+    + (v("roupa") ? "Cor da roupa: " + v("roupa") + "\n" : "")
+    + "Data: " + dia + "/" + mes + "/" + ano + "\n"
+    + "Horário: " + v("hora") + "\n"
+    + "Local: " + v("local") + "\n"
+    + (v("endereco") ? "Endereço: " + v("endereco") + "\n" : "")
+    + "Frase do final: " + (v("frase") || "Contamos com você!") + "\n"
+    + (v("obs") ? "Pedido especial: " + v("obs") + "\n" : "")
+    + "Pedido feito por: " + v("cliente") + "\n\n"
+    + "Já paguei a primeira metade (" + reais(metade) + ") e vou enviar o comprovante e a foto.";
+  window.open("https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(texto), "_blank", "noopener");
+});
+</script>
+</body>
+</html>
